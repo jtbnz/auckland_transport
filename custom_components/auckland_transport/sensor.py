@@ -280,6 +280,10 @@ class RealtimeDataCoordinator(DataUpdateCoordinator):
                 "stop_headsign": attributes.get("stop_headsign"),
                 "route_id": attributes.get("route_id"),
                 "trip_id": attributes.get("trip_id"),
+                "pickup_type": attributes.get("pickup_type"),
+                "drop_off_type": attributes.get("drop_off_type"),
+                "stop_sequence": attributes.get("stop_sequence"),
+                "direction_id": attributes.get("direction_id"),
             }
             
             trips.append(trip_data)
@@ -564,6 +568,11 @@ class AucklandTransportSensor(CoordinatorEntity, SensorEntity):
                 attrs[f"{prefix}_headsign"] = arrival.get("trip_headsign")
                 attrs[f"{prefix}_route"] = arrival.get("route_id")
                 attrs[f"{prefix}_trip_id"] = arrival.get("trip_id")
+                attrs[f"{prefix}_arrival_time"] = arrival.get("arrival_time")
+                attrs[f"{prefix}_pickup_type"] = arrival.get("pickup_type")
+                attrs[f"{prefix}_drop_off_type"] = arrival.get("drop_off_type")
+                attrs[f"{prefix}_stop_sequence"] = arrival.get("stop_sequence")
+                attrs[f"{prefix}_direction_id"] = arrival.get("direction_id")
                 
                 # Use departure_qty to control how many departures are getting added
                 # If departure_qty is None, show all departures (don't break)
